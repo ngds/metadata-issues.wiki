@@ -69,7 +69,8 @@
 <b>Running the CSV to XML tool</b><br/>
 * Make sure you have all libraries and tools necessary to run module. 
 * The CSV tool will only work with the [USGIN Geothermal Metadata Compilation] (http://schemas.usgin.org/models/#Metadata). All validation requirements apply. 
-* Make sure you have entered unique metadata identifiers or are using identifiers already assigned to the resources. Find the [excel script](link)
+* Make sure you have entered unique metadata identifiers or are using identifiers already assigned to the resources. 
+* Use This [excel script to generate unique GUIDS](https://github.com/usgin/csvtometadata/wiki/Creating-Unique-GUIDs-for-Metadata)
 * Create a new ‘output’ folder for your generated xml files
 * Using an editor (preferable IDLE or command line) open runcsvtoxml.py
 * Enter the path to the csv file you want to process and then enter the path to your new ‘output’ folder
