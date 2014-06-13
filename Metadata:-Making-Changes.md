@@ -28,7 +28,7 @@
 * Log into as your user and view 'My Assigned Tasks'
 * Select item and Open
 * Follow instructions and review comments within task by other users
-* Go to Repo, linked in the task, and download excel file
+* If your task is to harvest and close out a metadata compilation navigate to the items repository page, linked in the task, and download Metadata Compilation excel/zipped file. You can also grab the latest version off the network. 
 
 ### <b>Harvesting Metadata to the AASG Repository</b><br/>
 >Harvesting in bulk to the repository will require a CSV or EXCEL file be in the [Geothermal Metadata Compilation Content Model](http://schemas.usgin.org/models/#Metadata) with all required fields populated.  
@@ -88,7 +88,7 @@
 Bulk updates can apply to almost all of the information held within couchdB, allowing the user to change items such as contact information for a particular organization, adding keywords, or even modifying urls. 
 When edits are made to resources in Couchdb, these changes are immediately reflected in the AASG Repository.  
  
-* You will need to be familiar with basic JavaScript in order to make changes, as well as have access to the AZGS Network to view the State Couchdb instance. 
+* You will need to be familiar with basic JavaScript in order to make changes. You will also need access to the AZGS Network to view the State Couchdb instance. 
 * [Creating and understanding views in couchdb](http://guide.couchdb.org/editions/1/en/views.html)
 * Follow these guidelines if [AZGS development](https://github.com/azgs/development/wiki/Linux-Software-Tips)
 * Replicate the records database in local or live instance before making large changes.
@@ -104,7 +104,7 @@ When edits are made to resources in Couchdb, these changes are immediately refle
 (http://catalog.stategeothermaldata.org/geoportal/catalog/main/home.page)
 ![](http://repository.stategeothermaldata.org/resources/documents/Image/BracketForCatalogs.PNG)
 
-> AASG Repository Metadata is harvested into both the geothermal catalog and the State Catalog for staging purposes.  All metadata is eventually harvested into the USGIN Catalog. The Geothermal Catalog it the only Catalog to get harvested into NGDS.  
+> AASG Repository Metadata is harvested into both the geothermal catalog and the State Catalog for staging purposes.  All metadata is eventually harvested into the USGIN Catalog. The Geothermal Catalog is the only Catalog to get harvested into NGDS.  
    
 ### <b>Creating a Harvest Source in Geoportal</b><br/>
 * First, understand where you are harvesting from: WAF, CSW, THREDDS Server, ArcGIS Rest services, etc. 
@@ -119,10 +119,10 @@ When edits are made to resources in Couchdb, these changes are immediately refle
 * Read down and select or deselect any of the options listed and save.
 
 ### <b>Synching Metadata into the Geoportal</b><br/>
-* After you have created a harvest source in the Geoportal and any time after updating items in other repositories and catalogs linked to Geoportal – you need to synch.  
+* After you have created a harvest source in the Geoportal and any time after updating items in other repositories and catalogs linked to Geoportal – you need to sync.  
 * You have the option, when you create a harvest source, to set up an automatic sync for every day, once a week, once a month, etc. 
 
-* New harvest sources need to be approved before you can synch any new metadata into the Geoportal catalog.
+* New harvest sources need to be approved before you can sync any new metadata into the Geoportal catalog.
 * Return to Administration view
 * If you do not see the newly added item first on the list, select an item from the protocol drop down menu and search.
 * Select the check box to the left of the new items title, select approve from the menu, and execute action. 
@@ -133,7 +133,7 @@ When edits are made to resources in Couchdb, these changes are immediately refle
 ### <b>Updating Metadata in the Geoportal</b>
 >When updating metadata in the Geoportal, know where the metadata is being harvested from. You can select the harvest sources and obtain the URL if needed.  
 
-* <b>WAFS & XML -</b> If the waf where the resource is housed is available on our server you can either choose to reprocess the original csv with changes and update the WAF or open the XML file from putty/ WinSCP and make changes directly to the xml.  
+* <b>WAFS & XML -</b> If the waf where the resource is housed is available on the server you can either choose to reprocess the original csv with changes and update the WAF or open the XML file from putty/ WinSCP and make changes directly to the xml.  
 
 ><b>Note</b> If you are having trouble finding the resource within the WAF, open up the Geoportal xml document for that resource and copy the fileIdentifier, navigate to waf directory in browser and select Ctrl+F, plug in the identifier and you should get a highlighted resource. Now you should be able to find the resource on the server.  
 
