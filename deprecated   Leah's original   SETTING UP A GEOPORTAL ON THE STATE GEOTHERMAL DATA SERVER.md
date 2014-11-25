@@ -1,5 +1,3 @@
-_New, rough doc - clean up_
-
 If you are planning on adding a new geoportal instance to USGIN, read Ryan’s documentation on Apache Ant for the Geoportal-Server in Github/usgin. Then read through the ESRI Linux documentation. You will need to understand that instead of config.xml files – Ryan has set up .properties files that do similar things. The Database permissions on this sever is also tricky but should be in keypass.  A lot of conflicting work is present on the USGIN sever creating problems in certain places, just be aware of that as you move forward. The SGD server where the stategeothermaldata and the New Mexico Catalogs both live will be a hell of a whole lot easier to navigate. These Geoportals are set up exactly as descripted in the ESRI Documentation, with an exception of using Linux command line to set up the database scripts. 
 
 IMPORTANT:  Anytime you step in and out of these directories while you set up a new geoportal-server instance, make sure that TOMCAT has permissions or you will get bizarre errors.  When you set up a new lucene DIR, make sure tomcat has permissions. ALWAYS ALWAYS ALWAYS.
