@@ -133,15 +133,12 @@ o	Copy and modify this text to create a connection from the Geoportal to your da
 </Context>
 o	Save and Close File.
 
-
 10.	Restart Tomcat and sign into the geoportal.
 •	The location of the new geoportal should be (case sensitive): 
 http://catalog.stategeothermaldata.org/YourGeoportalName/catalog/main/home.page
-
 11.	If you want to add the USGIN package to the new Geoportal Server, follow the information located on the GitHub Repo for just that.
 https://github.com/usgin/usgin-geoportal-specs
 For simply transferring metadata back to the states from the AASG State Geothermal Data Repository, this is not necessary.
-
 12.	Grab one of the Stategeothermaldata repository WAFS into the geoportal
 •	WAFS for each collection of metadata are set up like this:
 http://repository.stategeothermaldata.org/metadata/collection/66bb6bbde013946035700d274f141446/records.iso.xml
