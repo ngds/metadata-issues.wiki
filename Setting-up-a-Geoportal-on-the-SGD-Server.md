@@ -1,3 +1,5 @@
+SETTING UP A GEOPORTAL ON THE STATE GEOTHERMAL DATA SERVER
+
 If you are planning on adding a new geoportal instance to USGIN, read Ryan’s documentation on Apache Ant for the Geoportal-Server in Github/usgin. Then read through the ESRI Linux documentation. You will need to understand that instead of config.xml files – Ryan has set up .properties files that do similar things. The Database permissions on this sever is also tricky but should be in keypass.  A lot of conflicting work is present on the USGIN sever creating problems in certain places, just be aware of that as you move forward. The SGD server where the stategeothermaldata and the New Mexico Catalogs both live will be a hell of a whole lot easier to navigate. These Geoportals are set up exactly as descripted in the ESRI Documentation, with an exception of using Linux command line to set up the database scripts. 
 
 IMPORTANT:  Anytime you step in and out of these directories while you set up a new geoportal-server instance, make sure that TOMCAT has permissions or you will get bizarre errors.  When you set up a new lucene DIR, make sure tomcat has permissions. ALWAYS ALWAYS ALWAYS.
@@ -14,7 +16,7 @@ Get Familiar.
 $CATALINA_BASE/conf/[enginename]/[hostname]/[webappname].xml
 $CATALINA_BASE/webapps/[webappname]/META-INF/context.xml
 
-
+	If you get Postgres error message: “Cannot load JDBC driver class 'com.postgresql.jdbc.Driver'” upon starting your geoportal instance, you will need the postgresql-9.1-902.jdbc4.jar file, which can be downloaded online. Place this in your /var/lib/tomcat7/webapps/[new geoportal]/WEB-INF/lib folder. ***problems with that too…
 
 
 
@@ -64,20 +66,20 @@ $ sudo su – postgres
 •	Go to pgAdmin and connect to the server. Create a new database, with owner as geoportal. Connection information is in KeePass.
 
 •	Back in the command line, the grants_linuxpg.sh script creates the geoportal schema and indicates users for the new postgres database (here, geoDE).
-Usage : grants_linuxpg.sh [host] [port] [database] [geoportal schema] [postgres user] [geoportal user]
+Usage : grants_linuxpg.sh [host] [port] [database] [schema] [postgres user] [geoportal user]
 
-$ sh ./grants_linuxpg.sh localhost 5432 geoDE geoportal postgres geoportal
+$ sh ./grants_linuxpg.sh localhost 5432 geoDE public postgres geoportal
 
-When prompted, enter the password for geoportal, postgres.
+When prompted, enter the password for geoportal, IE8PpW2vfYVtfz.
 When prompted, enter the password for the postgres, password.
 The message with CREATE SCHEMA should appear in the text file.
 
 •	The create_schema_linuxpg.sh script populates geoportal schema in Postgres with the new database. 
 Usage : create_schema_pg.cmd [host] [port] [geoportal database] [geoportal user]
 
-$ sh ./create_schema_linuxpg.sh localhost 5432 geoDE postgres
+$ sh ./create_schema_linuxpg.sh localhost 5432 geoDE geoportal
 
-When prompted, enter the password for the postgres, password.
+When prompted, enter the password for the geoportal, IE8PpW2vfYVtfz.
 The messages CREATE TABLE should appear.
 When script is all done, exit by Control+Z.
 
@@ -85,12 +87,12 @@ When script is all done, exit by Control+Z.
 
 •	If you need more information, see the Linux documentation for setting up a geoportal; the below have proven helpful:
 http://rocky.umeoce.maine.edu/wiki/index.php/ESRI_Geoportal_install 
-http://www.docstoc.com/docs/167299665/Geoportal-Server-122-Installation-Guide-For-Linux---GitHub   
+http://www.docstoc.com/docs/167299665/Geoportal-Server-122-Installation-Guide-For-Linux---GitHub 
 
 
 
-  
-9.  Updating the configuration files in the Geoportal-Server.  Again, remember when you do this to use the name of your new geoportal in place of ‘geoportal’ where highlighted.
+
+9.	Updating the configuration files in the Geoportal-Server.  Again, remember when you do this to use the name of your new geoportal in place of ‘geoportal’ where highlighted.
 
 •	gpt.xml : /webapps/geoportal/WEB-INF/classes/gpt/config for your new Geoportal on the SGD Server.
 o	Locate the <lucene> section and add your newly created lucene index (absolute) $dir path as below; can use nano or change in a text editor:
@@ -114,6 +116,7 @@ encrypted="false"/>
 </simpleAdapter>
 o	Save file and exit.
 Note:  If you cannot login at the Geoportal home page (see 10 below) you may want to check this file again, and possibly delete the ldapAdapter section completely.
+o	This user name and password is for the Geoportal web interface.
 o	Save the username and password in KeePass.
 
 
@@ -131,17 +134,19 @@ o	Copy and modify this text to create a connection from the Geoportal to your da
       maxIdle="60"
      maxWait="-1" /> 
 </Context>
-o	Save and Close File.  
-  
-10.  Restart Tomcat and sign into the geoportal.
+o	This user name and password is for the postgres user (geoportal) and password.
+o	Save and Close File.
+
+
+10.	Restart Tomcat and sign into the geoportal.
 •	The location of the new geoportal should be (case sensitive): 
-http://catalog.stategeothermaldata.org/YourGeoportalName/catalog/main/home.page  
-  
-11.  If you want to add the USGIN package to the new Geoportal Server, follow the information located on the GitHub Repo for just that.
+http://catalog.stategeothermaldata.org/YourGeoportalName/catalog/main/home.page
+
+11.	If you want to add the USGIN package to the new Geoportal Server, follow the information located on the GitHub Repo for just that.
 https://github.com/usgin/usgin-geoportal-specs
-For simply transferring metadata back to the states from the AASG State Geothermal Data Repository, this is not necessary.  
-  
-12.  Grab one of the Stategeothermaldata repository WAFS into the geoportal
+For simply transferring metadata back to the states from the AASG State Geothermal Data Repository, this is not necessary.
+
+12.	Grab one of the Stategeothermaldata repository WAFS into the geoportal
 •	WAFS for each collection of metadata are set up like this:
 http://repository.stategeothermaldata.org/metadata/collection/66bb6bbde013946035700d274f141446/records.iso.xml
 http://repository.stategeothermaldata.org/metadata/collection/ 
