@@ -16,7 +16,6 @@ Get Familiar.
 $CATALINA_BASE/conf/[enginename]/[hostname]/[webappname].xml
 $CATALINA_BASE/webapps/[webappname]/META-INF/context.xml
 
-	If you get Postgres error message: “Cannot load JDBC driver class 'com.postgresql.jdbc.Driver'” upon starting your geoportal instance, you will need the postgresql-9.1-902.jdbc4.jar file, which can be downloaded online. Place this in your /var/lib/tomcat7/webapps/[new geoportal]/WEB-INF/lib folder. ***problems with that too…
 
 
 
