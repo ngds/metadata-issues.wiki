@@ -38,7 +38,7 @@
 * When edits are done, place the CSV online in the [TEMP-CSV folder WAF](http://repository.stategeothermaldata.org/resources/metadata/)
 * Log on by using WinSCP, putty, or any preferred connector.
 * After metadata CSV is online navigate to the WAF using your browser and copy the link to the online csv file.
-> <b>*NOTE*</b> : If the metadata you are entering already has a compilation collection made, review the repository page describing the compilation and remember what other collections that resource lives in; you will need to add collections during harvest process.  
+> <b>*NOTE*</b> : If the metadata you are entering already has a compilation collection made, review the repository page describing the compilation and remember what other collections that resource lives in; you will need to add collections during harvest process. If there is not a compilation collection made (usually the name of the metadata compilation file originally submitted), create one in which to house these resources, under the appropriate Source Organization.  
 
 * Log in to AASG Repository and select ‘Harvest Remote Metadata' tab from the navigation bar below header
 * Select 'CSV’ bullet
