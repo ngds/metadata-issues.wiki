@@ -34,6 +34,7 @@
 >Harvesting in bulk to the repository will require a CSV or EXCEL file be in the [Geothermal Metadata Compilation Content Model](http://schemas.usgin.org/models/#Metadata) with all required fields populated.  
 
 * Review the obtained metadata compilation and remove any blank/empty rows, saving just the ‘metadata template ‘as a CSV file for processing
+* The description field must contain at least 50 characters or it will not publish on the repository site.
 * You can make further edits to the csv file by –stuffing csv file to [cushions application](https://github.com/usgin/cushions) or using [OpenRefine](http://openrefine.org/). 
 * When edits are done, place the CSV online in the [TEMP-CSV folder WAF](http://repository.stategeothermaldata.org/resources/metadata/)
 * Log on by using WinSCP, putty, or any preferred connector.
